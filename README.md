@@ -1,3 +1,10 @@
+<a href="https://simriot.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/simriot-dark.svg">
+    <img src="assets/simriot-light.svg" alt="simriot" width="300">
+  </picture>
+</a>
+
 # sim4 – FEM stress analysis for AI agents
 
 [sim4](https://sim4agent.com) is a remote MCP server and REST API that lets an AI agent check whether a CAD part
