@@ -1,7 +1,7 @@
 <a href="https://simriot.com">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/simriot-dark.svg">
-    <img src="assets/simriot-light.svg" alt="simriot" width="300">
+    <img src="assets/simriot-light.svg" alt="simriot" width="170">
   </picture>
 </a>
 
