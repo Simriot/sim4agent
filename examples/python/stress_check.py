@@ -21,7 +21,7 @@ KEY = os.environ.get("SIM4_KEY", "")
 
 def call(method, path, body=None, raw=None, filename=None):
     headers = {"Authorization": f"Bearer {KEY}", "Accept": "application/json",
-               "User-Agent": "sim4-example/1.0 (+https://github.com/1promptriot/sim4agent)"}
+               "User-Agent": "sim4-example/1.0 (+https://github.com/simriot/sim4agent)"}
     data = None
     if raw is not None:  # multipart upload with one file field
         boundary = uuid.uuid4().hex

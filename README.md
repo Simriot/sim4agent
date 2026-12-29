@@ -29,7 +29,7 @@ start jobs, which uses credits; share links). Disconnect any time in the account
 |---|---|
 | Claude (web, desktop, mobile) | Settings → Connectors → Add custom connector → `https://sim4agent.com/mcp` |
 | Claude Code | `claude mcp add --transport http sim4 https://sim4agent.com/mcp`, then `/mcp` → Authenticate |
-| Claude Code, with skill | `/plugin marketplace add 1promptriot/sim4agent`, then `/plugin install sim4@sim4agent` |
+| Claude Code, with skill | `/plugin marketplace add simriot/sim4agent`, then `/plugin install sim4@sim4agent` |
 | ChatGPT | Settings → Apps & Connectors → Advanced → Developer mode → Create → URL above, authentication OAuth |
 | Cursor | [`examples/mcp/cursor.json`](examples/mcp/cursor.json) → `~/.cursor/mcp.json` |
 | VS Code / Copilot | [`examples/mcp/vscode.json`](examples/mcp/vscode.json) → `.vscode/mcp.json` |
