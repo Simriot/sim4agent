@@ -7,7 +7,7 @@ Standard library only (Python 3.8+). Needs an API key: sign in at https://sim4ag
     export SIM4_KEY=s4a_...
     python stress_check.py                       # example part "karabiner", default setup: free, answers at once
     python stress_check.py --file bracket.step   # your own part: prints its faces, then stops (pick faces, see below)
-    python stress_check.py --file bracket.step --fixed 3,4 --force 7 --fz -1000 --material "Stahl S355"
+    python stress_check.py --file bracket.step --fixed 3,4 --force 7 --fz -1000 --material "Steel S355"
 
 A job with your own part uses credits (1-8, shown before the run); the three example parts with their
 default setup are free. A simulation, not a certified strength verification.
@@ -51,8 +51,8 @@ def main():
     ap.add_argument("--force", help="face ids that carry the force, e.g. 7")
     ap.add_argument("--fx", type=float, default=0.0); ap.add_argument("--fy", type=float, default=0.0)
     ap.add_argument("--fz", type=float, default=0.0, help="force in N (total over the faces)")
-    ap.add_argument("--material", default="Stahl S355", help="material name, see GET /v1/materials")
-    ap.add_argument("--mesh", default="mittel", choices=["grob", "mittel", "fein", "sehr_fein"])
+    ap.add_argument("--material", default="Steel S355", help="material name, see GET /v1/materials")
+    ap.add_argument("--mesh", default="medium", choices=["coarse", "medium", "fine", "very_fine"])
     ap.add_argument("--timeout", type=int, default=900, help="seconds to wait for the result")
     a = ap.parse_args()
     if not KEY.startswith("s4a_"):

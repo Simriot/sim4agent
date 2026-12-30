@@ -15,7 +15,7 @@ Use sim4 for real CAD geometry (holes, fillets, several loads), bolts to VDI 223
 
 ## 1. Get access (the human does this once)
 
-MCP clients with OAuth (Claude, ChatGPT, Claude Code, Cursor, VS Code …) need only the URL https://sim4agent.com/mcp: when a tool needs the account, the client opens the sign-in page, the human enters the e-mail code and approves the rights (read, upload, start jobs = uses credits, share links). For REST calls ask your human to open https://sim4agent.com/account, sign in with the e-mail code and create an API key (`s4a_` + 32 characters). Send it as `Authorization: Bearer s4a_…`. Every account gets 20 free credits per month (coarse and medium meshes, one job at a time; fine and finer need purchased credits, one fine mesh to try after 3 finished analyses); a job costs 1 (`grob`), 2 (`mittel`), 4 (`fein`) or 8 (`sehr_fein`) credits (big models: >300k nodes +4, >1M +12, shown by dry_run before the run), refunded if the job fails, is rejected or cancelled. `GET /v1/balance` shows the balance.
+MCP clients with OAuth (Claude, ChatGPT, Claude Code, Cursor, VS Code …) need only the URL https://sim4agent.com/mcp: when a tool needs the account, the client opens the sign-in page, the human enters the e-mail code and approves the rights (read, upload, start jobs = uses credits, share links). For REST calls ask your human to open https://sim4agent.com/account, sign in with the e-mail code and create an API key (`s4a_` + 32 characters). Send it as `Authorization: Bearer s4a_…`. Every account gets 20 free credits per month (coarse and medium meshes, one job at a time; fine and finer need purchased credits, which are coming soon; one fine mesh to try after 3 finished analyses); a job costs 1 (`coarse`), 2 (`medium`), 4 (`fine`) or 8 (`very_fine`) credits (big models: >300k nodes +4, >1M +12, shown by dry_run before the run), refunded if the job fails, is rejected or cancelled. `GET /v1/balance` shows the balance.
 
 MCP instead of REST:
 
@@ -40,19 +40,19 @@ Typical choices: bolt holes → support on all faces of those holes (holes with 
 
 ```
 POST https://sim4agent.com/v1/jobs
-{"model_id": "mdl_…", "material": "Stahl S355",
+{"model_id": "mdl_…", "material": "Steel S355",
  "supports": [{"type": "fixed", "faces": [107, 108, 109, 110, 111, 112, 113, 114]}],
  "loads": [{"type": "force", "faces": [71], "vector": [0, 0, -100000]}],
- "mesh": "mittel"}
+ "mesh": "medium"}
 ```
 
 Loads: `force` (total N over the faces; on the wall of one hole a transverse force is applied as pressure on the loaded 120° by default, `"intro": "uniform"` or `"bolt_contact"` to change), `pressure` (Pa, > 0), `gravity` (m/s²). Materials: `GET /v1/materials` or your own `{name, E, nu, rho, yield}` in SI units. Errors come back as `{"error": {code, message, field, hint}}` – fix the named field and retry (400 costs nothing). 402 `insufficient_credits` → show `error.buy_url` to the human.
 
 ## 4. Wait and report
 
-Poll `GET /v1/jobs/{id}` every 10–30 s (MCP: `wait_for_job`) until `succeeded`, `failed`, `rejected` or `cancelled`. During the beta a human may approve jobs first (`awaiting_approval`).
+Poll `GET /v1/jobs/{id}` every 10–30 s (MCP: `wait_for_job`) until `succeeded`, `failed`, `rejected` or `cancelled`.
 
-Tell the human: `result.passed` (all result checks passed and safety factor ≥ 1), `min_safety_factor`, `max_von_mises_pa`, `max_displacement_m`, the `notes` and always the `view_url`. State that it is a simulation, not a certified verification, and mention the report verdict (`result.report.verdict`; `marginal` = low margin). If the criteria are not met, propose a change (thicker, ribs, larger radii, other material) and run the variant.
+Tell the human: `result.passed` (all result checks passed and safety factor ≥ `required_safety_factor`, 1.2 for ductile metals), `min_safety_factor`, `max_von_mises_pa`, `max_displacement_m`, the `notes` and always the `view_url`. State that it is a simulation, not a certified verification, and mention the report verdict (`result.report.verdict`; `marginal` = low margin). If the criteria are not met, propose a change (thicker, ribs, larger radii, other material) and run the variant.
 
 ## 5. Help
 

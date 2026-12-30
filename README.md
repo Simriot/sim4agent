@@ -43,9 +43,9 @@ start jobs, which uses credits; share links). Disconnect any time in the account
 | Clients without OAuth | header `Authorization: Bearer s4a_…` (API key from https://sim4agent.com/account) |
 
 More in [`examples/mcp/`](examples/mcp/README.md). Tools: `status`, `capabilities`, `list_materials`,
-`search_materials` (these four work without sign-in), `upload_model`, `get_model`, `repair_model`, `create_job`,
-`get_job`, `list_jobs`, `wait_for_job`, `cancel_job`, `share_job`, `list_shares`, `revoke_share`, `get_balance`,
-`ask_agent4`. Prompts: `check_strength`, `natural_frequencies`, `explain_result`.
+`search_materials`, `get_example_result` (these five work without sign-in), `upload_model`, `list_models`, `get_model`,
+`change_model`, `repair_model`, `create_job`, `get_job`, `list_jobs`, `wait_for_job`, `cancel_job`, `share_job`,
+`list_shares`, `revoke_share`, `get_balance`, `ask_agent4`. Prompts: `check_strength`, `natural_frequencies`, `explain_result`.
 
 ## REST examples
 
@@ -55,28 +55,32 @@ Create an API key at https://sim4agent.com/account ("API keys"), then:
 export SIM4_KEY=s4a_...
 python examples/python/stress_check.py           # example part "karabiner", default setup – free, answers at once
 python examples/python/stress_check.py --file bracket.step                       # lists the faces of your part
-python examples/python/stress_check.py --file bracket.step --fixed 3,4 --force 7 --fz -1000 --material "Stahl S355"
+python examples/python/stress_check.py --file bracket.step --fixed 3,4 --force 7 --fz -1000 --material "Steel S355"
 ```
 
-What the first command printed on 22 Dec 2026 (carabiner, aluminium 7075-T6, 2.5 kN, mesh `mittel`):
+What the first command prints (carabiner pulled between two pins, aluminium 7075-T6, 2.5 kN, medium mesh):
 
 ```
-cost 0 credits, balance 10, enough: True
-passed: True  min. safety factor: 1.61588
-max. von Mises stress: 311286000 Pa  max. displacement: 0.00101101 m
+cost 0 credits, balance 20, enough: True
+passed: True  min. safety factor: 2.173
+max. von Mises stress: 231478000 Pa  max. displacement: 0.000307966 m
 ```
+
+`passed` needs a safety factor against yield of at least 1.2 for ductile metals and 1.6 for brittle materials and plastics.
 
 ## Credits
 
-Every account gets 20 free credits per month (coarse and medium meshes, one job at a time). Fine and very fine meshes need purchased credits; after 3 finished analyses you get 4 extra credits and one fine mesh to try. A job costs 1 / 2 / 4 / 8 credits (coarse / medium / fine / very fine
-mesh, big models more – `dry_run` shows the price first); the three example parts with their default setup are free.
-Failed, rejected or cancelled jobs are refunded. Packs: https://sim4agent.com/pricing/
+Every account gets 20 free credits per month (coarse and medium meshes, one job at a time). After 3 finished analyses you
+get 4 extra credits and one fine mesh to try. A job costs 1 / 2 / 4 / 8 credits (coarse / medium / fine / very fine mesh, big
+models more – `dry_run` shows the price first); the three example parts with their default setup are free. Failed, rejected or
+cancelled jobs are refunded. Credit packs for fine and very fine meshes are coming soon. If you need more now, write to
+support@sim4agent.com. Details: https://sim4agent.com/pricing/
 
 ## Links
 
 - Docs: https://sim4agent.com/docs/ · for agents: https://sim4agent.com/llms.txt · OpenAPI: https://sim4agent.com/openapi.json
-- Example result without sign-in: https://sim4agent.com/r/?mock=1
-- Privacy: https://sim4agent.com/datenschutz/ · Terms: https://sim4agent.com/agb/ · Support: support@sim4agent.com
+- Example result without sign-in: https://sim4agent.com/r/ex_halter
+- Privacy: https://sim4agent.com/datenschutz/ · Terms: https://sim4agent.com/terms/ ([binding German version](https://sim4agent.com/agb/)) · Support: support@sim4agent.com
 
 ## License
 
